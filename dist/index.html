@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ree • Photobooth</title>
+<meta name="theme-color" content="#f5f9ff">
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="collage.css">
+<script defer src="frames.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><nav>
+<h1><img alt="" src="assets/logo.svg">ree</h1>
+<div class="navTools">
+<button id="gallery"><i data-icon="gallery"></i>Galeri</button>
+<button id="help" class="square" aria-label="Cara pakai" title="Cara pakai"><i data-icon="help"></i></button>
+</div>
+</nav></header>
+<main>
+<section class="booth card" aria-label="Studio foto">
+<div id="layout" aria-label="Pilih tata letak foto">
+<button data-count="1"><b></b>1 foto</button>
+<button data-count="2"><b></b>2 foto</button>
+<button data-count="3"><b></b>Strip 3</button>
+<button data-count="4" aria-pressed="true"><b></b>4 foto</button>
+</div>
+<div id="preview">
+<canvas width="1600" height="1200" id="photo" aria-label="Pratinjau foto dengan frame"></canvas>
+<div id="badge"><i data-icon="image"></i><span>Foto contoh</span></div>
+<button id="expand" class="square" aria-label="Perbesar pratinjau"><i data-icon="expand"></i></button>
+<div id="number" role="status"></div>
+</div>
+<div id="progress" hidden></div>
+<div id="tools">
+<div id="options">
+<button id="timer" aria-label="Ubah timer" title="Timer foto"><i data-icon="timer"></i><span>3 dtk</span></button>
+<button id="mirror" class="square" aria-label="Cerminkan foto" title="Cerminkan foto" aria-pressed="false"><i data-icon="mirror"></i></button>
+<button id="flip" hidden class="square" aria-label="Ganti kamera" title="Ganti kamera"><i data-icon="flip"></i></button>
+<button id="stop" hidden class="square" aria-label="Matikan kamera" title="Matikan kamera"><i data-icon="off"></i></button>
+<button id="reset" hidden aria-label="Mulai ulang"><i data-icon="reset"></i>Ulangi</button>
+</div>
+<button id="primary" class="blue"><i data-icon="camera"></i>Aktifkan kamera</button>
+<button id="upload"><i data-icon="upload"></i>Unggah foto</button>
+</div>
+<input type="file" multiple id="pictureFile" hidden accept="image/jpeg,image/png,image/webp,image/avif">
+<video id="camera" playsinline muted hidden></video>
+</section>
+<section class="library card" aria-labelledby="choose">
+<h2 id="choose">Pilih frame<svg viewBox="0 0 38 36" width="34" height="32" aria-hidden="true"><path d="M14 6Q15 20 27 20Q15 21 14 34Q13 21 1 20Q13 19 14 6" fill="#ffd75d" stroke="#1c4fb7" stroke-width="2" stroke-linejoin="round"/><path fill="#346bf5" d="M29 0Q30 9 38 10Q30 11 29 20Q28 11 20 10Q28 9 29 0"/></svg></h2>
+<div class="tabs" aria-label="Kategori frame">
+<button aria-pressed="true">Semua</button><button>Lucu</button><button>Klasik</button><button>Milikku</button>
+</div>
+<div id="grid"></div>
+<div id="pages"></div>
+<button id="add"><i data-icon="plus"></i>Tambah frame sendiri</button>
+<input type="file" id="frameFile" accept="image/png,image/webp" hidden>
+</section>
+</main>
+<footer><i data-icon="lock"></i> Foto kamu hanya tersimpan di perangkat ini.</footer>
+<dialog><div class="heading"><h2></h2><button class="square" aria-label="Tutup" id="close"><i data-icon="x"></i></button></div><div id="content"></div></dialog>
+<div role="status" id="toast" hidden></div>
+</body>
+</html>
