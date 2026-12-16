@@ -33,4 +33,8 @@ Buka [localhost:8789](http://localhost:8789/). Untuk akses kamera dari perangkat
 - `dist/frames.js` menggambar koleksi frame dengan Canvas.
 - `dist/style.css` dan `dist/collage.css` mengatur tampilan responsif.
 - `dist/assets/` berisi gambar contoh buatan AI, logo, dan font Nunito beserta [lisensinya](dist/assets/OFL.txt).
-- `netlify.toml` menetapkan `dist` sebagai direktori publik. Berkas dalam direktori ini adalah kode sumber situs statis dan dapat diedit langsung tanpa proses build.
+- `dist/` menyimpan sumber yang dapat diedit. `build.mjs` menggabungkan dan memadatkan aset untuk publikasi.
+
+## Publikasi
+
+Jalankan `npm ci` dan `npm run build` dari direktori utama. Netlify memakai pengaturan di `netlify.toml` untuk menyajikan hanya isi `publish/`. JavaScript dipadatkan dengan nama variabel yang dipersingkat tanpa source map. Semua berkas yang dikirim ke browser tetap dapat diperiksa, jadi jangan memasukkan rahasia ke dalam kode aplikasi.

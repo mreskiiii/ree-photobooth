@@ -1,4 +1,5 @@
 .netlify/
+publish/
 .env
 .env.*
 node_modules/
